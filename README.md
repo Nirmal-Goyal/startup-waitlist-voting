@@ -1,89 +1,199 @@
-# Startup Waitlist & Feature Voting Board
+# Startup Waitlist & Feature Voting Board with Smart Voting Clock
 
-A full-stack web application that allows startups to collect early user interest through a waitlist and prioritize product features using a public voting board.
+A full-stack web application that allows startups to collect early user interest, run a **time-limited feature voting session**, and notify users about the winning feature.
 
-This project demonstrates form handling, REST API design, data aggregation, and dynamic UI updates using a modern full-stack JavaScript stack.
+This project simulates how startups validate product ideas before launch by collecting user emails, running community voting, and announcing the most requested feature.
 
 ---
 
-## 🚀 Project Overview
+# 🚀 Project Overview
 
-Startups often launch landing pages before their product is ready in order to:
+Before building a product, startups often want to understand **what users actually want**.
 
-* Collect emails of interested users
-* Validate demand
-* Identify which features users want most
-
-This application solves that by providing:
+This application helps with that by providing:
 
 1. **Waitlist registration**
-2. **Feature voting system**
-3. **Dynamic ranking of features based on votes**
+2. **Feature voting**
+3. **A Smart Voting Clock (time-limited voting session)**
+4. **Automatic winner detection**
+5. **User notification about the winning feature**
+
+Users must first **join the waitlist**.
+Once registered, they can vote on features **only while the voting clock is active**.
+
+When the timer expires:
+
+* Voting automatically stops
+* The feature with the most votes is selected
+* Users are notified about the winning feature
 
 ---
 
-## ✨ Features
+# ✨ Features
 
-### Waitlist Registration
+## 1️⃣ Waitlist Registration
 
-* Users can submit their email to join the waitlist
+Users can register their email to join the startup waitlist.
+
+Features include:
+
+* Email input form
 * Duplicate email prevention
-* Basic frontend email validation
+* Email validation on frontend
 * Success and error feedback
 
-### Feature Voting
+---
 
-* Displays a list of upcoming product features
-* Each feature has an **Upvote** button
-* Votes are stored in the database
+## 2️⃣ Smart Voting Clock
 
-### Dynamic Sorting
+The application includes a **Smart Voting Clock** which controls the voting period.
 
-* Features automatically reorder based on vote count
-* Highest voted feature appears at the top
+Capabilities:
 
-### Spam Prevention
+* Countdown timer visible on the page
+* Users can vote only while the timer is active
+* Voting automatically closes when the timer reaches zero
 
-* Upvote button disables while the API request is processing
-* Prevents multiple rapid votes
+Example UI:
 
-### Clean Startup UI
-
-* Landing page style layout
-* Responsive design
-* Minimal and modern interface
+```
+Voting ends in: 09:42
+```
 
 ---
 
-## 🧱 Tech Stack
+## 3️⃣ Feature Voting Board
 
-### Frontend
+The application displays a list of predefined features.
 
-* **Next.js (App Router)**
-* **React**
-* **Tailwind CSS**
+Example features:
+
+* Dark Mode
+* API Access
+* Mobile App
+* Analytics Dashboard
+
+Each feature includes:
+
+* Feature title
+* Current vote count
+* Upvote button
+
+---
+
+## 4️⃣ Voting Mechanism
+
+Users who joined the waitlist can vote for features.
+
+When the **Upvote** button is clicked:
+
+1. A request is sent to the backend
+2. The vote count is incremented
+3. The UI updates automatically
+
+Votes are incremented using a counter rather than overwritten.
+
+---
+
+## 5️⃣ Dynamic Feature Ranking
+
+Features are automatically sorted by vote count.
+
+This ensures the **most popular feature appears at the top of the board**.
+
+---
+
+## 6️⃣ Voting Restrictions
+
+Voting is allowed only when:
+
+* The user has joined the waitlist
+* The Smart Voting Clock is active
+
+If voting has ended:
+
+* Vote buttons are disabled
+* A message is displayed
+
+Example:
+
+```
+Voting has ended. Calculating results...
+```
+
+---
+
+## 7️⃣ Winner Announcement
+
+When the voting timer expires:
+
+1. The backend calculates the feature with the highest votes
+2. The result is displayed on the page
+
+Example:
+
+```
+Winning Feature: Dark Mode 🌙
+```
+
+---
+
+## 8️⃣ User Notification
+
+Once the winning feature is determined, users who joined the waitlist receive a notification.
+
+The notification may be delivered through:
+
+* Email notification
+* In-app notification
+
+Example message:
+
+```
+Thanks for voting!
+
+The community has selected the winning feature:
+
+Dark Mode 🌙
+```
+
+---
+
+# 🧱 Tech Stack
+
+## Frontend
+
+* Next.js (App Router)
+* React
+* Tailwind CSS
 * Client Components for interactive features
 
-### Backend
+---
 
-* **Node.js**
-* **Express.js**
+## Backend
+
+* Node.js
+* Express.js
 * REST API architecture
-
-### Database
-
-* **MongoDB (MongoDB Atlas)**
-* Mongoose ODM
-
-### Deployment
-
-* **Vercel** – Frontend
-* **Render** – Backend
-* **MongoDB Atlas** – Database
 
 ---
 
-## 🏗️ System Architecture
+## Database
+
+* MongoDB
+* Mongoose ODM
+
+---
+
+## Deployment
+
+* Vercel → Frontend
+* Render / Railway → Backend
+* MongoDB Atlas → Database
+
+---
+
+# 🏗️ System Architecture
 
 ```
 User Browser
@@ -93,7 +203,7 @@ Next.js Frontend (Vercel)
      │
      │ API Requests
      ▼
-Express Backend (Render)
+Express Backend (Render / Railway)
      │
      ▼
 MongoDB Atlas
@@ -101,7 +211,7 @@ MongoDB Atlas
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
 ```
 startup-waitlist-voting
@@ -112,15 +222,18 @@ startup-waitlist-voting
 │   │
 │   ├── controllers
 │   │   ├── waitlistController.js
-│   │   └── featureController.js
+│   │   ├── featureController.js
+│   │   └── votingController.js
 │   │
 │   ├── models
 │   │   ├── Waitlist.js
-│   │   └── Feature.js
+│   │   ├── Feature.js
+│   │   └── VotingSession.js
 │   │
 │   ├── routes
 │   │   ├── waitlistRoutes.js
-│   │   └── featureRoutes.js
+│   │   ├── featureRoutes.js
+│   │   └── votingRoutes.js
 │   │
 │   └── server.js
 │
@@ -130,6 +243,7 @@ startup-waitlist-voting
 │   │
 │   └── components
 │       ├── WaitlistForm.tsx
+│       ├── VotingClock.tsx
 │       ├── FeatureBoard.tsx
 │       └── FeatureCard.tsx
 │
@@ -138,15 +252,17 @@ startup-waitlist-voting
 
 ---
 
-## 🔗 API Endpoints
+# 🔗 API Endpoints
 
-### Join Waitlist
+## Join Waitlist
 
 ```
 POST /api/waitlist
 ```
 
-Request body
+Stores a user's email in the waitlist database.
+
+Request:
 
 ```
 {
@@ -156,29 +272,43 @@ Request body
 
 ---
 
-### Get Feature List
+## Get Features
 
 ```
 GET /api/features
 ```
 
-Returns features sorted by votes.
+Returns the list of features sorted by vote count.
 
 ---
 
-### Upvote Feature
+## Upvote Feature
 
 ```
 POST /api/features/:id/upvote
 ```
 
-Increments vote count using MongoDB `$inc`.
+Increments the vote counter using MongoDB `$inc`.
 
 ---
 
-## 🗄️ Database Schema
+## Get Voting Status
 
-### Waitlist
+```
+GET /api/voting-status
+```
+
+Returns:
+
+* Remaining voting time
+* Whether voting is active
+* Winning feature (if voting ended)
+
+---
+
+# 🗄️ Database Schema
+
+## Waitlist
 
 ```
 {
@@ -188,7 +318,9 @@ Increments vote count using MongoDB `$inc`.
 }
 ```
 
-### Feature
+---
+
+## Feature
 
 ```
 {
@@ -200,9 +332,20 @@ Increments vote count using MongoDB `$inc`.
 
 ---
 
-## ⚙️ Local Development Setup
+## Voting Session
 
-### 1️⃣ Clone Repository
+```
+{
+  votingStartTime: Date,
+  votingEndTime: Date
+}
+```
+
+---
+
+# ⚙️ Local Development Setup
+
+## Clone Repository
 
 ```
 git clone https://github.com/yourusername/startup-waitlist-voting.git
@@ -211,7 +354,7 @@ cd startup-waitlist-voting
 
 ---
 
-### 2️⃣ Backend Setup
+## Backend Setup
 
 ```
 cd backend
@@ -222,10 +365,10 @@ Create `.env`
 
 ```
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
+MONGO_URI=your_mongodb_connection
 ```
 
-Run server
+Run backend server
 
 ```
 npm run dev
@@ -233,7 +376,7 @@ npm run dev
 
 ---
 
-### 3️⃣ Frontend Setup
+## Frontend Setup
 
 ```
 cd frontend
@@ -241,7 +384,7 @@ npm install
 npm run dev
 ```
 
-Open
+Open:
 
 ```
 http://localhost:3000
@@ -249,43 +392,39 @@ http://localhost:3000
 
 ---
 
-## 🌍 Deployment
+# 🌍 Deployment
 
-### Frontend
+Frontend deployed on **Vercel**
 
-Deployed on **Vercel**
+Backend deployed on **Render / Railway**
 
-### Backend
-
-Deployed on **Render**
-
-### Database
-
-Hosted on **MongoDB Atlas**
+Database hosted on **MongoDB Atlas**
 
 ---
 
-## 📊 Evaluation Criteria Addressed
+# 📊 Evaluation Criteria Addressed
 
-This project fulfills the following requirements:
+This project demonstrates:
 
 * REST API design using Express
 * Form submission handling
-* Counter increment logic (`$inc`)
-* Dynamic sorting of features
-* Next.js client-side interactivity
-* Loading states for API calls
-* Email validation
-* Clean UI for startup landing page
+* Vote counter increment logic
+* Time-based voting system
+* Countdown timer implementation
+* Dynamic feature ranking
+* Frontend validation
+* Clean UI/UX design
 
 ---
 
-## 📈 Possible Improvements
+# 📈 Possible Improvements
 
 Future enhancements could include:
 
 * Prevent multiple votes from the same user
-* Authentication system
-* Feature request submissions
+* Authentication for voting
+* Real-time voting updates using WebSockets
 * Admin dashboard for managing features
-* Email confirmation for waitlist
+* Email automation service for notifications
+* Analytics dashboard for feature popularity
+
